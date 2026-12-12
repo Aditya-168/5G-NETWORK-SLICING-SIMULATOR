@@ -1,5 +1,9 @@
 # 5G Network Slicing Simulator with SDN
 
+## Repository status
+
+This upload contains the entry point and dependency list, but the required `metrics/` and `dashboard/` modules are missing. The optional `reports/` module is also absent. Restore the original source before attempting to run the simulator. Features below describe the intended project, not verified behavior of this upload.
+
 ## Overview
 A pure-Python simulation platform that provisions and compares three 5G network slices — **eMBB**, **URLLC**, and **MMTC** — using an SDN controller for QoS enforcement. Measures and visualises bandwidth, latency, jitter, and packet loss under competing traffic loads.
 
