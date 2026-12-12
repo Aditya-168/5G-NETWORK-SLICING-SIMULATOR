@@ -22,4 +22,4 @@ Open http://localhost:8050. CSV and PDF summaries are written to results/.
 The M/D/1 queue formula is approximated and bounded near saturation; overcapacity demand is treated as unserved, not as measured radio packet loss. The model does not implement WFQ, HTB, actual NFV, radio-layer timing or independently validate IMT-2020 requirements. The isolation result follows from the reserved-capacity assumption.
 
 ## Tests
-`python -m unittest discover -s tests -v` tests the simulation and CSV without third-party dependencies. Full dashboard and report execution require the listed packages. Tests are provided but not independently run in the GitHub connector environment.
+`python -m unittest discover -s tests -v` tests the simulation and CSV without third-party dependencies. Full dashboard and report execution require the listed packages. The five core unit tests passed in a local Python environment using byte-identical copies of the committed simulation, CSV exporter and test files (Git blob SHA verified). Dashboard and PDF generation have not been end-to-end tested.
