@@ -1,66 +1,25 @@
 # 5G Network Slicing Simulator with SDN
 
-## Repository status
+An educational Python model of reserved capacity for eMBB, URLLC and mMTC traffic.
 
-This upload contains the entry point and dependency list, but the required `metrics/` and `dashboard/` modules are missing. The optional `reports/` module is also absent. Restore the original source before attempting to run the simulator. Features below describe the intended project, not verified behavior of this upload.
+## Restoration
+The original entry point was preserved, with its server binding restricted to localhost. Missing metrics, dashboard and reporting modules were reconstructed from the project description. This is a simplified deterministic capacity/queue model, not the original implementation, packet-level 5G emulator or a deployed SDN controller.
 
-## Overview
-A pure-Python simulation platform that provisions and compares three 5G network slices — **eMBB**, **URLLC**, and **MMTC** — using an SDN controller for QoS enforcement. Measures and visualises bandwidth, latency, jitter, and packet loss under competing traffic loads.
+## Run
+```bash
+python -m pip install -r requirements.txt
+python run.py
+```
+Open http://localhost:8050. CSV and PDF summaries are written to results/.
 
 ## Features
-- 🎛️ **Live Control Panel** — drag sliders to reconfigure slice bandwidth; charts update in <2s
-- 📊 **6-Tab Dashboard** — Live Monitor, Latency CDF, 3GPP Comparison, Protocol Stack, Topology & SFC, Stress Test
-- 🏭 **Scenario Presets** — Smart Factory, Video Streaming, Smart City IoT, Balanced 5G
-- 🧱 **5G Protocol Stack** — SDAP → PDCP → RLC → MAC → PHY per-layer latency breakdown
-- 🔥 **Isolation Stress Test** — 10× eMBB flood; proves slice isolation holds under load
-- 📄 **PDF Auto-Report** — every run generates `results/report_<timestamp>.pdf`
-- 🎬 **Animations** — packet flow dots, queue fill tanks, packet drop, flood wave, animated counters
+- Reserved bandwidth and additional traffic controls, four scenario presets.
+- Throughput, approximate latency, jitter and unserved demand per slice.
+- Six dashboard tabs: monitor, latency CDF, illustrative SLA comparison, conceptual stack, conceptual topology and stress test.
+- Deterministic 10× eMBB stress scenario with unchanged reserved capacities for the other slices.
+- CSV and PDF reports.
 
-## Quick Start
-```bash
-pip install -r requirements.txt
-python run.py
-# Open http://localhost:8050
-```
+The M/D/1 queue formula is approximated and bounded near saturation; overcapacity demand is treated as unserved, not as measured radio packet loss. The model does not implement WFQ, HTB, actual NFV, radio-layer timing or independently validate IMT-2020 requirements. The isolation result follows from the reserved-capacity assumption.
 
-## Project Structure
-```
-5G_SLICING_SIMULATOR/
-├── simulator/        # Network sim engine + protocol stack
-├── controller/       # SDN flow rules + QoS manager
-├── traffic/          # eMBB / URLLC / MMTC traffic profiles
-├── metrics/          # Collector, CSV export, experiment runner
-├── reports/          # PDF auto-generator (reportlab)
-├── nfv/              # Virtual firewall + load balancer SFC
-├── dashboard/        # Plotly Dash 6-tab animated dashboard
-│   └── assets/       # CSS (dark-mode glassmorphism) + JS animations
-├── tests/            # pytest suite (20+ assertions)
-├── results/          # Output CSVs and PDFs
-└── run.py            # Single entry point
-```
-
-## Architecture
-```
-SDN Controller (Python)
-    ├── eMBB Slice  — High BW · best-effort delay  · Queue 2
-    ├── URLLC Slice — Ultra-low latency · strict priority · Queue 0
-    └── MMTC Slice  — Many small flows · low BW · Queue 4
-         ↓
-Simulation Engine (WFQ + M/D/1 queuing + HTB)
-         ↓
-Metrics Collector (per 100ms tick)
-         ↓
-Plotly Dash Dashboard  +  PDF Report
-```
-
-## 3GPP IMT-2020 Targets
-| Slice | Metric | Target |
-|-------|--------|--------|
-| eMBB  | Peak throughput | 20 Gbps |
-| URLLC | One-way latency | 1 ms |
-| MMTC  | Device density | 1M/km² |
-
-## Syllabus Coverage
-- **Unit 4**: SDN, NFV, Network Slicing, MEC concepts
-- **Unit 3**: 5G NR standards (IMT-2020), SDAP protocol layer
-- **Unit 2**: eMBB / URLLC / MMTC usage scenarios
+## Tests
+`python -m unittest discover -s tests -v` tests the simulation and CSV without third-party dependencies. Full dashboard and report execution require the listed packages. Tests are provided but not independently run in the GitHub connector environment.

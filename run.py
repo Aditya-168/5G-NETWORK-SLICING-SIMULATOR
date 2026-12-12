@@ -32,7 +32,7 @@ def main():
     csv_path = export_csv(rows)
     print(f"✅  Metrics saved → {os.path.basename(csv_path)}")
 
-    # PDF report (non-fatal if kaleido unavailable)
+    # PDF report (non-fatal if report dependencies are unavailable)
     try:
         from reports.pdf_generator import generate_pdf
         pdf_path = generate_pdf(pd.DataFrame(rows))
@@ -44,7 +44,7 @@ def main():
     print("    Press Ctrl+C to stop.\n")
 
     app = create_app(rows)
-    app.run(debug=False, host="0.0.0.0", port=8050)
+    app.run(debug=False, host="127.0.0.1", port=8050)
 
 
 if __name__ == "__main__":
